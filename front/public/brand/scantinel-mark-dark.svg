@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Scantinel</title>
+  <path d="M32 4 54 12v18c0 14-10 24-22 30C20 54 10 44 10 30V12Z" fill="#10b981" fill-opacity=".14" stroke="#10b981" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M17 32q15-14 30 0-15 14-30 0Z" fill="none" stroke="#eef2f7" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="5.5" fill="#10b981"/>
+  <circle cx="34" cy="30" r="1.6" fill="#eef2f7"/>
+  <path d="M6 32h7M51 32h7" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Dark mode is class-based (html.dark) so the user can override the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Cards, inputs, popovers. Use bg-surface instead of bg-white so dark mode works. */
+  --color-surface: #ffffff;
+
+  /* Brand (primary actions, active nav). */
+  --color-brand: #059669;
+  --color-brand-hover: #047857;
+  --color-brand-soft: #d1fae5;
+
+  /* Always-dark chrome (sidebar, auth panel). Not remapped in dark mode. */
+  --color-ink: #0b1220;
+  --color-ink-raised: #121b2e;
+  --color-ink-line: rgb(255 255 255 / 0.08);
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+
+  --animate-drawer-in: drawer-in 180ms ease-out;
+  --animate-scan-sweep: scan-sweep 6s ease-in-out infinite;
+  --animate-glow-drift: glow-drift 14s ease-in-out infinite alternate;
+  --animate-progress: progress 3.2s ease-in-out infinite;
+
+  @keyframes scan-sweep {
+    0% {
+      transform: translateY(-10vh);
+      opacity: 0;
+    }
+    10%,
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  @keyframes glow-drift {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(40px, -30px) scale(1.15);
+    }
+  }
+
+  @keyframes progress {
+    0% {
+      width: 18%;
+    }
+    60% {
+      width: 86%;
+    }
+    100% {
+      width: 18%;
+    }
+  }
+
+  @keyframes drawer-in {
+    from {
+      transform: translateX(24px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+/*
+ * Dark theme: the slate scale is inverted and the light tints (50-200) of the accent
+ * colors become deep tints, so existing utilities (bg-slate-50, text-slate-900,
+ * bg-emerald-50 text-emerald-700, ...) read correctly without per-element dark: classes.
+ */
+html.dark {
+  color-scheme: dark;
+
+  --color-surface: #101725;
+  --color-ink: #070b14;
+  --color-ink-raised: #0e1524;
+  --color-brand-soft: #073d2e;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+
+  --color-slate-50: #0a0f1a;
+  --color-slate-100: #151d2b;
+  --color-slate-200: #222c3c;
+  --color-slate-300: #334155;
+  --color-slate-400: #6b7a90;
+  --color-slate-500: #8b99ae;
+  --color-slate-600: #a8b4c6;
+  --color-slate-700: #c3cddb;
+  --color-slate-800: #dbe2ec;
+  --color-slate-900: #eef2f7;
+  --color-slate-950: #f8fafc;
+
+  --color-emerald-50: #062a20;
+  --color-emerald-100: #073d2e;
+  --color-emerald-200: #0b5a43;
+  --color-emerald-300: #10785a;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+  --color-emerald-950: #ecfdf5;
+
+  --color-red-50: #2a1215;
+  --color-red-100: #3b1519;
+  --color-red-200: #5c1d22;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+
+  --color-rose-100: #3b1522;
+  --color-rose-300: #7a2140;
+  --color-rose-800: #fecdd3;
+
+  --color-sky-50: #0b2233;
+  --color-sky-100: #0c3048;
+  --color-sky-200: #0f4565;
+  --color-sky-600: #38bdf8;
+  --color-sky-700: #7dd3fc;
+  --color-sky-800: #bae6fd;
+
+  --color-amber-50: #2a1d07;
+  --color-amber-100: #3a2808;
+  --color-amber-200: #5a3d0c;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+
+  --color-violet-50: #1e1636;
+  --color-violet-200: #3b2a6b;
+  --color-violet-600: #a78bfa;
+  --color-violet-700: #c4b5fd;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 font-sans text-slate-800 antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-300) transparent;
+  }
+
+  ::selection {
+    @apply bg-emerald-200 text-slate-900;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-brand text-white shadow-sm hover:bg-brand-hover focus-visible:ring-emerald-500;
+  }
+
+  /* Gradient call to action with a soft glow (auth pages). */
+  .btn-glow {
+    @apply btn bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-600/25 hover:from-emerald-500 hover:to-teal-400 hover:shadow-emerald-500/35 focus-visible:ring-emerald-500;
+  }
+
+  .btn-secondary {
+    @apply btn border border-slate-300 bg-surface text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-400;
+  }
+
+  .btn-danger {
+    @apply btn border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 focus-visible:ring-red-400;
+  }
+
+  .btn-ghost {
+    @apply btn px-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:ring-slate-400;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-surface px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 bg-surface shadow-card;
+  }
+
+  .card-header {
+    @apply border-b border-slate-200 px-5 py-4;
+  }
+
+  .table {
+    @apply w-full text-left text-sm;
+  }
+
+  .table th {
+    @apply whitespace-nowrap border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+
+  .table td {
+    @apply border-b border-slate-100 px-4 py-3 align-middle;
+  }
+
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
